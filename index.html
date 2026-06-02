@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa de Oportunidades con IA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="Principal">
+        <strong>Mapa IA</strong>
+        <span id="totalCount">0 oportunidades</span>
+      </nav>
+
+      <section class="hero-content">
+        <p class="eyebrow">Oportunidades publicas detectadas en ciudades</p>
+        <h1>Mapa de Oportunidades con IA</h1>
+        <p>
+          Publica problemas reales de una ciudad, propone una solucion con IA y
+          deja que cualquier persona vea, filtre y apoye las mejores ideas.
+        </p>
+      </section>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel form-panel" aria-labelledby="formTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Nueva oportunidad</p>
+          <h2 id="formTitle">Publicar una idea</h2>
+        </div>
+
+        <form id="opportunityForm">
+          <div class="field-grid">
+            <label>
+              Nombre
+              <input id="name" name="name" type="text" placeholder="Ej. Parking inteligente" required />
+            </label>
+
+            <label>
+              Ciudad
+              <input id="city" name="city" type="text" placeholder="Ej. Madrid" required />
+            </label>
+
+            <label>
+              Pais
+              <input id="country" name="country" type="text" placeholder="Ej. Espana" required />
+            </label>
+
+            <label>
+              Categoria
+              <input id="category" name="category" type="text" placeholder="Ej. Movilidad" required />
+            </label>
+
+            <label>
+              Potencial
+              <select id="potential" name="potential" required>
+                <option value="">Selecciona</option>
+                <option value="Alto">Alto</option>
+                <option value="Medio">Medio</option>
+                <option value="Bajo">Bajo</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Problema
+            <textarea id="problem" name="problem" rows="4" placeholder="Describe el problema detectado" required></textarea>
+          </label>
+
+          <label>
+            Solucion con IA
+            <textarea id="ai_solution" name="ai_solution" rows="4" placeholder="Como podria resolverlo la IA" required></textarea>
+          </label>
+
+          <div class="form-actions">
+            <p id="statusMessage" role="status" aria-live="polite"></p>
+            <button type="submit">Publicar oportunidad</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="listTitle">
+        <div class="list-header">
+          <div class="section-heading">
+            <p class="eyebrow">Explorar</p>
+            <h2 id="listTitle">Oportunidades publicadas</h2>
+          </div>
+          <button id="refreshButton" class="ghost-button" type="button">Actualizar</button>
+        </div>
+
+        <div class="filters" aria-label="Filtros">
+          <label>
+            Ciudad
+            <input id="cityFilter" type="search" placeholder="Todas" />
+          </label>
+          <label>
+            Pais
+            <input id="countryFilter" type="search" placeholder="Todos" />
+          </label>
+          <label>
+            Categoria
+            <input id="categoryFilter" type="search" placeholder="Todas" />
+          </label>
+        </div>
+
+        <div id="opportunitiesList" class="opportunities-list"></div>
+        <p id="emptyState" class="empty-state" hidden>No hay oportunidades para estos filtros.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
